@@ -8,6 +8,7 @@ If the environment is being used for only one of the components then the depende
 ```text
 python -m pip install murfey[server]
 ```
+We would recommend using a [conda environment](https://docs.conda.io/projects/conda/en/latest/user-guide/getting-started.html) or similar rather than the system Python.
 
 ## Environment variables
 
