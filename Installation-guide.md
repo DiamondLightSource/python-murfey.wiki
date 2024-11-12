@@ -14,7 +14,7 @@ We would recommend using a [conda environment](https://docs.conda.io/projects/co
 
 The Murfey server must be run in an environment with the following environment variables present:
 
-* `MURFEY_MACHINE_CONFIGURATION`
-* `MURFEY_SECURITY_CONFIGURATION`
-* `ZOCALO_CONFIG`
-* `ISPYB_CREDENTIALS` (optional)
+* `MURFEY_MACHINE_CONFIGURATION` (path to Murfey machine configuration yaml)
+* `MURFEY_SECURITY_CONFIGURATION` (path to Murfey security configuration yaml)
+* `ZOCALO_CONFIG` (path to Zocalo configuration yaml)
+* `ISPYB_CREDENTIALS` (optional, path to ISPyB credentials file)
