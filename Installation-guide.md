@@ -1,3 +1,5 @@
+## Murfey package installation
+
 The `murfey` package is hosted on [PyPI](https://pypi.org/project/murfey/) and can be installed into a given Python environment via `pip`:
  ```text
 python -m pip install murfey[client,server]
@@ -6,3 +8,12 @@ If the environment is being used for only one of the components then the depende
 ```text
 python -m pip install murfey[server]
 ```
+
+## Environment variables
+
+The Murfey server must be run in an environment with the following environment variables present:
+
+* `MURFEY_MACHINE_CONFIGURATION`
+* `MURFEY_SECURITY_CONFIGURATION`
+* `ZOCALO_CONFIG`
+* `ISPYB_CREDENTIALS` (optional)
