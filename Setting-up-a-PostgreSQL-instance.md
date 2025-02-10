@@ -1,6 +1,6 @@
 Murfey has been designed to work with PostgreSQL databases to maintain a record of the files it has transferred, which allow it to oversee and manage multi-step data processing workflows. This page will walk readers through the process of setting up a PostgreSQL database for use with Murfey.
 
-# Installing `postgresql`
+# Installing `postgresql` via Python
 
 To start, we will install the `postgresql` package hosted on conda-forge. This can be done using either `conda` or `mamba`. In this example, we will create a new Python 3.9 environment named `murfey-db` which will be used to run `postgresql`.
 
@@ -10,7 +10,7 @@ To start, we will install the `postgresql` package hosted on conda-forge. This c
 (murfey-db)$ mamba install -c conda-forge postgresql
 ```
 
-# Creating and initialising the database cluster
+## Creating and initialising the database cluster
 
 Next, we need to find a directory for the database to reside in. This can generally be any location in your file system, but for this example, we shall create a directory called `murfey` in the default home location of `~`.
 
@@ -34,7 +34,7 @@ This will create a background process on your computer that will run this databa
 (murfey-db)$ pg_ctl stop -D database
 ```
 
-# Creating and configuring the database
+## Creating and configuring the database
 
 After that, we can proceed with creating the actual database for Murfey within this cluster using the following command:
 
@@ -61,7 +61,7 @@ murfey=# grant all privileges on schema public to murfey_server;
 
 The user 'murfey_server' will be stored under the 'username' key in the database credentials file used for this microscope, and the database name 'murfey' is stored under the 'database' key in that same file. The password you use when creating this role should be the encrypted one previously set up when creating the credentials file.
 
-# Configuring Murfey
+## Configuring Murfey
 
 Having created the the database user, we now need to go back to the Python environment we installed Murfey in in order to perform some final configurations. In order to complete this step, you must first ensure that the server's [security configuration file](https://github.com/DiamondLightSource/python-murfey/wiki/Components-and-configuration#security-configuration) and the [database's credentials file](https://github.com/DiamondLightSource/python-murfey/wiki/Components-and-configuration#postgresql-database-credentials) have both been set up. After doing so, go back to the Python environment in which Murfey was installed and run the following commands:
 
@@ -74,3 +74,7 @@ Having created the the database user, we now need to go back to the Python envir
 `murfey.create_db` will populate the 'murfey' PostgreSQL database with the tables needed to record your experimental data, and `murfey.add_user` creates a user in the 'murfeyuser' table that is authorised to connect to this Murfey server.
 
 With this final step, the PostgreSQL database is ready to be used. Once you have installed Murfey on the client computer (COMING SOON), Murfey will be ready to support your data transfer and processing needs.
+
+# Deploying PostgreSQL on a Kubernetes cluster
+
+Alternatively, it is also possible to deploy the PostgreSQL database on a Kubernetes cluster using a pre-configured deployment such as that provided by [bitnami](https://artifacthub.io/packages/helm/bitnami/postgresql). Detailed instructions on how to do so will not be provided as part of this guide, but can be found on their webpage.
