@@ -19,7 +19,7 @@ In addition there are optional components:
 
 ## Machine Configuration
 
-## Server Configuration
+## Security Configuration
 
 # Credentials Files
 ## PostgreSQL Database Credentials
