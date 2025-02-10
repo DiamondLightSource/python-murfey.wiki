@@ -1,15 +1,19 @@
 ## Murfey package installation
 
 The `murfey` package is hosted on [PyPI](https://pypi.org/project/murfey/) and can be installed into a given Python environment via `pip`. Depending on whether Murfey is being installed to be run on the client PC or as a server, you can install the additional needed dependencies by specifying keys:
- ```text
-# Client-side installation
-python -m pip install murfey[client]
 
-# Client-side (with instrument server)
-python -m pip install murfey[client,instrument-server]
+1. Client-side
+```text
+$ python -m pip install murfey[client]
+```
+2. Client-side (running an instrument server)
+```text
+$ python -m pip install murfey[client,instrument-server]
+```
 
-# Server-side
-python -m pip install murfey[server]
+3. Server-side
+```text
+$ python -m pip install murfey[server]
 ```
 
 We would recommend using a [conda environment](https://docs.conda.io/projects/conda/en/latest/user-guide/getting-started.html) or similar rather than the system Python.
