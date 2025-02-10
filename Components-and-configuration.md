@@ -16,10 +16,79 @@ In addition there are optional components:
 
 # Configuration Files
 ## Client Configuration
-
+```text
+[Murfey]
+instrument_name = <name of client device>
+server = <IP address of Murfey server>:<port number>
+token = <long alphanumeric string>
+```
 ## Machine Configuration
+An example of `murfey-machine-config.yaml`:
+```yaml
+display_name:
+image_path:
+
+camera:
+superres:
+calibrations:
+  magnification:
+acquisition_software:
+software_versions:
+data_required_substrings:
+
+data_directories:
+analyse_created_directories:
+gain_reference_directory:
+
+data_transfer_enabled:
+rsync_basepath:
+rsync_module:
+rsync_url:
+allow_removal:
+
+processing_enabled:
+processed_directory_name:
+processed_extra_directory:
+recipes:
+  em-spa-bfactor:
+  em-spa-class2d:
+  em-spa-class3d:
+  em-spa-preprocess:
+  em-spa-refine:
+  em-tomo-preprocess:
+  em-tomo-align:
+default_model:
+external_executables:
+external_environment:
+
+security_configuration_path:
+murfey_url:
+instrument_server_url: 
+node_creator_queue:
+```
 
 ## Security Configuration
+An example of `murfey-security-config.yaml`:
+```yaml
+murfey_db_credentials:
+crypto_key:
+auth_key:
+auth_algorithm:
+auth_type:
+cookie_key:
+sqlalchemy_pooling:
+
+session_validation:
+session_token_timeout:
+
+rabbitmq_credentials:
+feedback_queue:
+
+graylog_host:
+graylog_port:
+
+ispyb_credentials:
+```
 
 # Credentials Files
 ## PostgreSQL Database Credentials
