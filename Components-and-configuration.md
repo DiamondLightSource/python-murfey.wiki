@@ -1,3 +1,4 @@
+# Overview
 A Murfey deployment is comprised of multiple components, illustrated in the diagram below. These consist of:
 
 * A [RabbitMQ message broker](https://www.rabbitmq.com/) instance for passing messages between processing services
@@ -11,3 +12,18 @@ In addition there are optional components:
 * A [Graylog](https://graylog.org/) instance for log recording
 
 ![murfey-components](https://github.com/user-attachments/assets/f26f1347-abdf-4997-bc86-39cb5a70a3bc)
+
+
+# Configuration Files
+## Client Configuration
+
+## Machine Configuration
+
+## Server Configuration
+
+# Credentials Files
+## PostgreSQL Database Credentials
+
+## RabbitMQ Credentials
+
+## [Optional] ISPyB Credentials
