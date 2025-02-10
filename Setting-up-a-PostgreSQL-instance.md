@@ -63,7 +63,7 @@ The user 'murfey_server' will be stored under the 'username' key in the database
 
 # Configuring Murfey
 
-Having created the the database user, we now need to go back to the Python environment we installed Murfey in in order to perform some final configurations. In order to complete this step, you must first ensure that server's [security configuration file](https://github.com/DiamondLightSource/python-murfey/wiki/Components-and-configuration#security-configuration) and the [database's credentials file](https://github.com/DiamondLightSource/python-murfey/wiki/Components-and-configuration#postgresql-database-credentials) have both been set up. After doing so, go back to the Python environment in which Murfey was installed and run the following commands:
+Having created the the database user, we now need to go back to the Python environment we installed Murfey in in order to perform some final configurations. In order to complete this step, you must first ensure that the server's [security configuration file](https://github.com/DiamondLightSource/python-murfey/wiki/Components-and-configuration#security-configuration) and the [database's credentials file](https://github.com/DiamondLightSource/python-murfey/wiki/Components-and-configuration#postgresql-database-credentials) have both been set up. After doing so, go back to the Python environment in which Murfey was installed and run the following commands:
 
 ```text
 (base)$ mamba activate murfey
