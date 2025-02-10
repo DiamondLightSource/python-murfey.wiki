@@ -1,8 +1,6 @@
 Murfey has been designed to work with PostgreSQL databases to maintain a record of the files it has transferred, which allow it to oversee and manage multi-step data processing workflows. This page will walk readers through the process of setting up a PostgreSQL database for use with Murfey.
 
-## Setting Up
-
-### Installing `postgresql`
+# Installing `postgresql`
 
 To start, we will install the `postgresql` package hosted on conda-forge. This can be done using either `conda` or `mamba`. In this example, we will create a new Python 3.9 environment named `murfey-db` which will be used to run `postgresql`.
 
@@ -12,7 +10,7 @@ To start, we will install the `postgresql` package hosted on conda-forge. This c
 (murfey-db)$ mamba install -c conda-forge postgresql
 ```
 
-### Creating and initialising the database
+# Creating and initialising the database
 
 Next, we need to find a directory for the database to reside in. This can generally be any location in your file system, but for this example, we shall create a directory called `murfey` in the default home location of `~`.
 
@@ -50,11 +48,11 @@ This will create a database named 'murfey' owned by the user 'murfey'. This data
 
 To strengthen the security of your database, you can make password requests mandatory by editing the file `database/pg_hba.conf`. Change all instances of `trust` to `md5` or another one of the listed valid encryption methods.
 
-### Configuring Murfey
+# Configuring Murfey
 
 At this point, we will need to configure Murfey to be able to connect to the database. To do so, we will need to create a configuration file for the instrument Murfey is supporting, a security configuration file, and a credentials file for the database. Instructions on how to do so can be found here (COMING SOON).
 
-### Configuring the database
+# Configuring the database
 
 Next, we will need to create a role in the Murfey database under whose name the data will be registered. To do so, we start up `postgresql` and run the following commands:
 
@@ -67,7 +65,7 @@ murfey=# grant all privileges on schema public to murfey_server;
 
 The user 'murfey_server' will be stored under the 'username' key in the database credentials file used for this microscope, and the database name 'murfey' is stored under the 'database' key in that same file. The password you use when creating this role should be the encrypted one previously set up when creating the credentials file.
 
-### Configuring Murfey again
+# Configuring Murfey again
 
 Having created the the database user, we now need to go back to the Python environment we installed Murfey in in order to perform some final configurations.
 
