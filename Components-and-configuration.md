@@ -16,6 +16,7 @@ In addition there are optional components:
 
 # Configuration Files
 ## Client Configuration
+An example of the `.murfey` file:
 ```text
 [Murfey]
 instrument_name = <name of client device>
@@ -23,7 +24,7 @@ server = <IP address of Murfey server>:<port number>
 token = <long alphanumeric string>
 ```
 ## Machine Configuration
-An example of `murfey-machine-config.yaml`:
+An example of the `murfey-machine-config.yaml` file:
 ```yaml
 display_name:
 image_path:
@@ -68,16 +69,16 @@ node_creator_queue:
 ```
 
 ## Security Configuration
-An example of `murfey-security-config.yaml`:
+An example of the `murfey-security-config.yaml` file:
 ```yaml
 murfey_db_credentials:
 crypto_key:
+sqlalchemy_pooling:
+
 auth_key:
 auth_algorithm:
 auth_type:
 cookie_key:
-sqlalchemy_pooling:
-
 session_validation:
 session_token_timeout:
 
@@ -92,7 +93,25 @@ ispyb_credentials:
 
 # Credentials Files
 ## PostgreSQL Database Credentials
+An example of the `murfey-db-credentials.yaml` file:
+```yaml
+username:
+password:
+host:
+port:
+database:
+```
 
 ## RabbitMQ Credentials
+An example of the `rabbitmq-credentials.yaml` file:
+```yaml
+[rabbit]
+plugin:
+host:
+port:
+username:
+password:
+vhost:
+```
 
 ## [Optional] ISPyB Credentials
