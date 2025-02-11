@@ -104,7 +104,7 @@ An example of the `murfey-security-config.yaml` file:
 ```yaml
 murfey_db_credentials: /home/User/murfey-db-credentials.yaml
 crypto_key: supercalifragilisticexpialidocious
-sqlalchemy_pooling:false
+sqlalchemy_pooling: false
 
 auth_key: hippopotomonstrosesquippedaliophobia
 auth_algorithm: HS256
