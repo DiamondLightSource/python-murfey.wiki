@@ -14,10 +14,10 @@ In addition there are optional components:
 ![murfey-components](https://github.com/user-attachments/assets/f26f1347-abdf-4997-bc86-39cb5a70a3bc)
 
 
-# Configuration Files
-Murfey will require a variety of configuration files that control its connections and the processes it will execute. In this section, we show example configuration files for a Murfey setup where SPA TEM data is transferred from a Windows PC to a Linux server and storage system for subsequent processing. 
+# Configuration and credentials files
+Murfey will require a variety of configuration and credentials files to control the processes it will execute and secure the connections between its components. In this section, we show example configuration files for a Murfey setup where SPA TEM data is transferred from a Windows PC to a Linux server and storage system for subsequent processing. 
 
-## Client Configuration
+## Client configuration
 An example of the `.murfey` file:
 ```yaml
 [Murfey]
@@ -26,7 +26,7 @@ server = 192.168.0.0:8000
 token = antidisestablishmentarianism
 ```
 
-## Machine Configuration
+## Machine configuration
 An example of the `murfey-machine-config.yaml` file that has been set up for a TEM:
 ```yaml
 # General microscope information
@@ -99,7 +99,7 @@ instrument_server_url: "http://192.168.0.1:8000"
 node_creator_queue: "node_creator"
 ```
 
-## Security Configuration
+## Security configuration
 An example of the `murfey-security-config.yaml` file:
 ```yaml
 murfey_db_credentials: /home/User/murfey-db-credentials.yaml
@@ -122,8 +122,7 @@ graylog_port: 9000
 ispyb_credentials: ""
 ```
 
-# Credentials Files
-## PostgreSQL Database Credentials
+## PostgreSQL database credentials
 An example of the `murfey-db-credentials.yaml` file:
 ```yaml
 username: murfey
@@ -133,7 +132,7 @@ port: 5432
 database: murfey_db
 ```
 
-## RabbitMQ Credentials
+## RabbitMQ credentials
 An example of the `rabbitmq-credentials.yaml` file:
 ```yaml
 [rabbit]
