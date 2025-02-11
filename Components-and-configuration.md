@@ -15,103 +15,132 @@ In addition there are optional components:
 
 
 # Configuration Files
+Murfey will require a variety of configuration files that control its connections and the processes it will execute. In this section, we show example configuration files for a Murfey setup where SPA TEM data is transferred from a Windows PC to a Linux server and storage system for subsequent processing. 
+
 ## Client Configuration
 An example of the `.murfey` file:
-```text
-[Murfey]
-instrument_name = <name of client device>
-server = <IP address of Murfey server>:<port number>
-token = <long alphanumeric string>
-```
-## Machine Configuration
-An example of the `murfey-machine-config.yaml` file:
 ```yaml
-display_name:
-image_path:
+[Murfey]
+instrument_name = krios
+server = 192.168.0.0:8000
+token = antidisestablishmentarianism
+```
 
-camera:
-superres:
+## Machine Configuration
+An example of the `murfey-machine-config.yaml` file that has been set up for a TEM:
+```yaml
+# General microscope information
+display_name: Krios
+instrument_name: krios
+machine_override: ""
+image_path: /home/User/Pictures/my_microscope.png
+
+# Acquisition hardware and software (TEM only)
+camera: K3
+superres: true
+flip_gain: ""
 calibrations:
   magnification:
+    10000: 8.000
+    20000: 4.000
+    40000: 2.000
+    80000: 1.000
+    160000: 0.500
 acquisition_software:
+  - epu
 software_versions:
+  - epu: 1.00
 data_required_substrings:
+  epu:
+    .mrc:
+      - fractions
+    .tiff:
+      - fractions
 
+# Client-side directories
 data_directories:
+  - "D:/DoseFractions"
+create_directories:
+  atlas: atlas
 analyse_created_directories:
-gain_reference_directory:
+  - atlas
+gain_reference_directory: "C:/ProgramData/Gatan/Reference Images"
 
-data_transfer_enabled:
-rsync_basepath:
-rsync_module:
-rsync_url:
-allow_removal:
+# Data transfer settings
+data_transfer_enabled: true
+rsync_basepath: /home/User/my-data
+rsync_module: data
+rsync_url: "http://192.168.0.2"
+allow_removal: true
 
-processing_enabled:
-processed_directory_name:
-processed_extra_directory:
+# Data processing settings
+processing_enabled: true
+processed_directory_name: processed
+processed_extra_directory: ""
 recipes:
-  em-spa-bfactor:
-  em-spa-class2d:
-  em-spa-class3d:
-  em-spa-preprocess:
-  em-spa-refine:
-  em-tomo-preprocess:
-  em-tomo-align:
-default_model:
-external_executables:
-external_environment:
+  em-spa-bfactor: em-spa-bfactor
+  em-spa-class2d: em-spa-class2d
+  em-spa-class3d: em-spa-class3d
+  em-spa-preprocess: em-spa-preprocess
+  em-spa-refine: em-spa-refine
+  em-tomo-align: em-tomo-align
+  em-tomo-preprocess: em-tomo-preprocess
+default_model: my_particle_picking_ml_model.h5
+model_search_directory: processing
+initial_model_search_directory: processing/initial_model
+external_executables: {}
+external_environment: {}
 
-security_configuration_path:
-murfey_url:
-instrument_server_url: 
-node_creator_queue:
+# Network and security settings
+security_configuration_path: /home/User/murfey-security-config.yaml
+murfey_url: "http://192.168.0.0:8000"
+frontend_url: "http://192.168.0.0:3000"
+instrument_server_url: "http://192.168.0.1:8000"
+node_creator_queue: "node_creator"
 ```
 
 ## Security Configuration
 An example of the `murfey-security-config.yaml` file:
 ```yaml
-murfey_db_credentials:
-crypto_key:
-sqlalchemy_pooling:
+murfey_db_credentials: /home/User/murfey-db-credentials.yaml
+crypto_key: supercalifragilisticexpialidocious
+sqlalchemy_pooling:false
 
-auth_key:
-auth_algorithm:
-auth_type:
-cookie_key:
-session_validation:
-session_token_timeout:
+auth_key: hippopotomonstrosesquippedaliophobia
+auth_algorithm: HS256
+auth_type: "password"
+cookie_key: "cookie_auth"
+session_validation: ""
+session_token_timeout: 30000
 
-rabbitmq_credentials:
-feedback_queue:
+rabbitmq_credentials: /home/User/rabbitmq-credentials.yaml
+feedback_queue: murfey_feedback
 
-graylog_host:
-graylog_port:
+graylog_host: 192.168.0.5
+graylog_port: 9000
 
-ispyb_credentials:
+ispyb_credentials: ""
 ```
 
 # Credentials Files
 ## PostgreSQL Database Credentials
 An example of the `murfey-db-credentials.yaml` file:
 ```yaml
-username:
-password:
-host:
-port:
-database:
+username: murfey
+password: llanfair­pwllgwyngyll­gogery­chwyrn­drobwll­llan­tysilio­gogo­goch
+host: 192.168.0.4
+port: 5432
+database: murfey_db
 ```
 
 ## RabbitMQ Credentials
 An example of the `rabbitmq-credentials.yaml` file:
 ```yaml
 [rabbit]
-plugin:
-host:
-port:
-username:
-password:
-vhost:
+plugin: pika
+host: 192.168.0.6
+port: 5672
+username: murfey
+password: pneumonoultramicroscopicsilicovolcanoconiosis
+vhost: zocalo
 ```
-
-## [Optional] ISPyB Credentials
