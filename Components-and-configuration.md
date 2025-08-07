@@ -50,7 +50,7 @@ instrument-name:
     acquisition_software:
     - epu
     software_versions:
-    - epu: 1.00
+      epu: 1.00
     data_required_substrings:
     epu:
         .mrc:
