@@ -29,74 +29,75 @@ token = antidisestablishmentarianism
 ## Machine configuration
 An example of the `murfey-machine-config.yaml` file that has been set up for a TEM:
 ```yaml
-# General microscope information
-display_name: Krios
-instrument_name: krios
-machine_override: ""
-image_path: /home/User/Pictures/my_microscope.png
+instrument-name:
+    # General microscope information
+    display_name: Krios
+    instrument_name: krios
+    machine_override: ""
+    image_path: /home/User/Pictures/my_microscope.png
 
-# Acquisition hardware and software (TEM only)
-camera: K3
-superres: true
-flip_gain: ""
-calibrations:
-  magnification:
-    10000: 8.000
-    20000: 4.000
-    40000: 2.000
-    80000: 1.000
-    160000: 0.500
-acquisition_software:
-  - epu
-software_versions:
-  - epu: 1.00
-data_required_substrings:
-  epu:
-    .mrc:
-      - fractions
-    .tiff:
-      - fractions
+    # Acquisition hardware and software (TEM only)
+    camera: K3
+    superres: true
+    flip_gain: ""
+    calibrations:
+    magnification:
+        10000: 8.000
+        20000: 4.000
+        40000: 2.000
+        80000: 1.000
+        160000: 0.500
+    acquisition_software:
+    - epu
+    software_versions:
+    - epu: 1.00
+    data_required_substrings:
+    epu:
+        .mrc:
+        - fractions
+        .tiff:
+        - fractions
 
-# Client-side directories
-data_directories:
-  - "D:/DoseFractions"
-create_directories:
-  atlas: atlas
-analyse_created_directories:
-  - atlas
-gain_reference_directory: "C:/ProgramData/Gatan/Reference Images"
+    # Client-side directories
+    data_directories:
+    - "D:/DoseFractions"
+    create_directories:
+    atlas: atlas
+    analyse_created_directories:
+    - atlas
+    gain_reference_directory: "C:/ProgramData/Gatan/Reference Images"
 
-# Data transfer settings
-data_transfer_enabled: true
-rsync_basepath: /home/User/my-data
-rsync_module: data
-rsync_url: "http://192.168.0.2"
-allow_removal: true
+    # Data transfer settings
+    data_transfer_enabled: true
+    rsync_basepath: /home/User/my-data
+    rsync_module: data
+    rsync_url: "http://192.168.0.2"
+    allow_removal: true
 
-# Data processing settings
-processing_enabled: true
-processed_directory_name: processed
-processed_extra_directory: ""
-recipes:
-  em-spa-bfactor: em-spa-bfactor
-  em-spa-class2d: em-spa-class2d
-  em-spa-class3d: em-spa-class3d
-  em-spa-preprocess: em-spa-preprocess
-  em-spa-refine: em-spa-refine
-  em-tomo-align: em-tomo-align
-  em-tomo-preprocess: em-tomo-preprocess
-default_model: my_particle_picking_ml_model.h5
-model_search_directory: processing
-initial_model_search_directory: processing/initial_model
-external_executables: {}
-external_environment: {}
+    # Data processing settings
+    processing_enabled: true
+    processed_directory_name: processed
+    processed_extra_directory: ""
+    recipes:
+    em-spa-bfactor: em-spa-bfactor
+    em-spa-class2d: em-spa-class2d
+    em-spa-class3d: em-spa-class3d
+    em-spa-preprocess: em-spa-preprocess
+    em-spa-refine: em-spa-refine
+    em-tomo-align: em-tomo-align
+    em-tomo-preprocess: em-tomo-preprocess
+    default_model: my_particle_picking_ml_model.h5
+    model_search_directory: processing
+    initial_model_search_directory: processing/initial_model
+    external_executables: {}
+    external_environment: {}
 
-# Network and security settings
-security_configuration_path: /home/User/murfey-security-config.yaml
-murfey_url: "http://192.168.0.0:8000"
-frontend_url: "http://192.168.0.0:3000"
-instrument_server_url: "http://192.168.0.1:8000"
-node_creator_queue: "node_creator"
+    # Network and security settings
+    security_configuration_path: /home/User/murfey-security-config.yaml
+    murfey_url: "http://192.168.0.0:8000"
+    frontend_url: "http://192.168.0.0:3000"
+    instrument_server_url: "http://192.168.0.1:8000"
+    node_creator_queue: "node_creator"
 ```
 
 ## Security configuration
