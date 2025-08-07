@@ -62,7 +62,7 @@ instrument-name:
     data_directories:
     - "D:/DoseFractions"
     create_directories:
-    atlas: atlas
+    - atlas
     analyse_created_directories:
     - atlas
     gain_reference_directory: "C:/ProgramData/Gatan/Reference Images"
